@@ -1,0 +1,37 @@
+# ============================================================
+# Docker Compose: dựng MySQL + phpMyAdmin cho SyncTask
+#   - mysql      : database thật, cổng 3306
+#   - phpmyadmin : giao diện web xem/sửa bảng, mở http://localhost:8080
+# Bật:   docker compose up -d
+# Tắt:   docker compose down        (giữ dữ liệu)
+# Xoá sạch dữ liệu:  docker compose down -v
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: synctask-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: synctask
+      MYSQL_USER: synctask
+      MYSQL_PASSWORD: synctask123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: synctask-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:

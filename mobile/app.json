@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "SyncTask",
+    "slug": "synctask",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#6C5CE7"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": {
+      "package": "com.synctask.app"
+    }
+  }
+}
